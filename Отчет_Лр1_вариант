@@ -1,1 +1,153 @@
-# my_robot.-
+Отчёт по лабораторной работе № 1. Вариант 18
+
+Выполнил: Любим Егор, группа ИВТИИбд-11
+
+Цель работы
+
+Научиться описывать алгоритм в виде конечного автомата и реализовать его на Python для рисования фигуры с помощью модуля turtle.
+
+Задание
+
+Нарисовать фигуру № 18: спираль по часовой стрелке из правого верхнего угла. Длины сторон в клетках: 4, 4, 4, 3, 3, 2, 2, 1, 1. Размер клетки в программе равен 40 пикселям.
+
+Алгоритм
+
+Функция perform_switch_case получает текущее состояние, выполняет одно действие и возвращает следующее состояние. Цикл while работает до состояния STOP.
+
+Состояние	Действие	Условие перехода	Следующее состояние
+INIT	повернуть вниз	сразу	DOWN
+DOWN	шаг вниз	достигнута нижняя граница	LEFT, а на последнем витке STOP
+LEFT	шаг влево	достигнута левая граница	UP
+UP	шаг вверх	достигнута верхняя граница	RIGHT
+RIGHT	шаг вправо	достигнута правая граница	DOWN
+
+После каждой стороны соответствующая граница сдвигается на одну клетку внутрь, поэтому спираль сужается.
+
+Листинг программы
+import turtle
+
+CELL = 40  # размер клетки в пикселях
+
+
+def perform_switch_case(state, t, bounds):
+    x = round(t.position()[0] / CELL)
+    y = round(t.position()[1] / CELL)
+
+    if state == "INIT":
+        t.setheading(270)  # вниз
+        return "DOWN"
+
+    if state == "DOWN":
+        if y > bounds["bottom"]:
+            t.forward(CELL)
+            return state
+        if bounds["bottom"] == -2:  # последняя сторона
+            return "STOP"
+        bounds["bottom"] += 1
+        t.setheading(180)
+        return "LEFT"
+
+    if state == "LEFT":
+        if x > bounds["left"]:
+            t.forward(CELL)
+            return state
+        bounds["left"] += 1
+        t.setheading(90)
+        return "UP"
+
+    if state == "UP":
+        if y < bounds["top"]:
+            t.forward(CELL)
+            return state
+        bounds["top"] -= 1
+        t.setheading(0)
+        return "RIGHT"
+
+    if state == "RIGHT":
+        if x < bounds["right"]:
+            t.forward(CELL)
+            return state
+        bounds["right"] -= 1
+        t.setheading(270)
+        return "DOWN"
+
+    return state
+
+
+def draw():
+    state = "INIT"
+    bounds = {"bottom": -4, "left": -4, "top": 0, "right": -1}
+    t = turtle.Turtle()
+    t.speed(3)
+
+    while state != "STOP":
+        state = perform_switch_case(state, t, bounds)
+    turtle.done()
+
+
+if __name__ == "__main__":
+    draw()
+import turtle
+
+CELL = 40  # размер клетки в пикселях
+
+
+def perform_switch_case(state, t, bounds):
+    x = round(t.position()[0] / CELL)
+    y = round(t.position()[1] / CELL)
+
+    if state == "INIT":
+        t.setheading(270)  # вниз
+        return "DOWN"
+
+    if state == "DOWN":
+        if y > bounds["bottom"]:
+            t.forward(CELL)
+            return state
+        if bounds["bottom"] == -2:  # последняя сторона
+            return "STOP"
+        bounds["bottom"] += 1
+        t.setheading(180)
+        return "LEFT"
+
+    if state == "LEFT":
+        if x > bounds["left"]:
+            t.forward(CELL)
+            return state
+        bounds["left"] += 1
+        t.setheading(90)
+        return "UP"
+
+    if state == "UP":
+        if y < bounds["top"]:
+            t.forward(CELL)
+            return state
+        bounds["top"] -= 1
+        t.setheading(0)
+        return "RIGHT"
+
+    if state == "RIGHT":
+        if x < bounds["right"]:
+            t.forward(CELL)
+            return state
+        bounds["right"] -= 1
+        t.setheading(270)
+        return "DOWN"
+
+    return state
+
+
+def draw():
+    state = "INIT"
+    bounds = {"bottom": -4, "left": -4, "top": 0, "right": -1}
+    t = turtle.Turtle()
+    t.speed(3)
+
+    while state != "STOP":
+        state = perform_switch_case(state, t, bounds)
+    turtle.done()
+
+
+if __name__ == "__main__":
+    draw()
+
